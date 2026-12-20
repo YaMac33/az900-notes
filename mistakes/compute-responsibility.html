@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>コンピューティングの管理責任 | AZ-900 ノート</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .resp th, .resp td { text-align: center; padding: 8px 4px; font-size: 0.8rem; }
+  .resp td.layer { text-align: left; background: var(--card); font-weight: bold; }
+  .resp td.u { background: #fde2c4; }
+  .resp td.a { background: var(--azure-soft); }
+  .legend { display: flex; gap: 12px; font-size: 0.85rem; margin: 8px 0; }
+  .legend span { padding: 2px 8px; border-radius: 4px; }
+  .legend .u { background: #fde2c4; }
+  .legend .a { background: var(--azure-soft); }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html">← 目次へ</a>
+  <h1>コンピューティングの管理責任</h1>
+  <p class="lead">間違えた問題から ／ 分野：アーキテクチャとサービス（責任共有モデル）</p>
+
+  <div class="aws-note">AWSでの対応：Virtual Machines＝EC2、Virtual Machine Scale Sets＝EC2 Auto Scaling、Dedicated Host＝EC2 Dedicated Hosts、Functions＝Lambda</div>
+
+  <h2>問われたこと</h2>
+  <p>Azureのコンピューティングサービスのうち、OSやインフラの管理責任が最も小さいものを選ぶ問題でした。正解は Azure Functions です。</p>
+
+  <h2>誰が何を管理するか</h2>
+  <div class="legend"><span class="u">利用者</span><span class="a">Azure</span></div>
+  <table class="resp">
+    <tr><th></th><th>VM</th><th>VMSS</th><th>専用ホスト</th><th>Functions</th></tr>
+    <tr><td class="layer">物理サーバー・ネットワーク</td><td class="a">Azure</td><td class="a">Azure</td><td class="a">Azure</td><td class="a">Azure</td></tr>
+    <tr><td class="layer">OS・パッチ</td><td class="u">利用者</td><td class="u">利用者</td><td class="u">利用者</td><td class="a">Azure</td></tr>
+    <tr><td class="layer">ランタイム</td><td class="u">利用者</td><td class="u">利用者</td><td class="u">利用者</td><td class="a">Azure</td></tr>
+    <tr><td class="layer">アプリのコード</td><td class="u">利用者</td><td class="u">利用者</td><td class="u">利用者</td><td class="u">利用者</td></tr>
+  </table>
+  <p class="lead">VM＝Virtual Machines、VMSS＝Virtual Machine Scale Sets</p>
+
+  <h2>それぞれの位置づけ</h2>
+  <table>
+    <tr><th>サービス</th><th>種類</th><th>ひとこと</th></tr>
+    <tr><td>Virtual Machines</td><td>IaaS</td><td>仮想マシン。OS管理とパッチ適用は利用者</td></tr>
+    <tr><td>Virtual Machine Scale Sets</td><td>IaaS</td><td>VMをまとめて自動拡張する仕組み。基盤はVMなのでOS管理は残る</td></tr>
+    <tr><td>Dedicated Host</td><td>IaaS</td><td>物理サーバーを専有できる。専有性は上がるが、責任は減らない</td></tr>
+    <tr><td>Functions</td><td>サーバーレス</td><td>コードの実行に集中できる。OSやランタイムはAzureが管理</td></tr>
+  </table>
+
+  <div class="warn">
+    引っかけ注意：「自動で拡張する」「専有できる」は、管理が楽になる話ではない。
+    名前に「Virtual Machine」や「Host」が付くものは、IaaSとして利用者の責任が残る。
+  </div>
+
+  <h2>覚え方</h2>
+  <p>「最も管理責任が小さい」と問われたら、まずサーバーレスの Functions を疑う。VM系はすべてIaaSで、OS以降は利用者の責任。</p>
+</main>
+</body>
+</html>
