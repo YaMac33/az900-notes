@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VNetピアリング・ExpressRoute・ロードバランサー | AZ-900 ノート</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  .pair { display: flex; gap: 8px; align-items: stretch; }
+  .pair .node { flex: 1; }
+  .link { text-align: center; color: var(--azure); font-size: 0.85rem; padding: 4px 0; }
+  .node.outside { background: var(--card); border-color: var(--muted); }
+  .node.hub { background: var(--azure); color: #fff; }
+  .node.hub small { color: #dbe8f7; }
+  .diagram { margin-bottom: 8px; }
+  .sum td:first-child { font-weight: bold; white-space: nowrap; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../../index.html">← 目次へ</a>
+  <h1>VNetピアリング・ExpressRoute・ロードバランサー</h1>
+  <p class="lead">分野：アーキテクチャとサービス（ネットワーク）</p>
+
+  <div class="aws-note">AWSでの対応：VNetピアリング＝VPCピアリング、ExpressRoute＝Direct Connect、ロードバランサー＝Elastic Load Balancing（NLBなど）に近い。いずれも完全に同じではない。</div>
+
+  <h2>3つの違い（何をつなぐか）</h2>
+  <table class="sum">
+    <tr><th>名前</th><th>つなぐ・やること</th></tr>
+    <tr><td>VNetピアリング</td><td>VNetとVNetをつなぐ</td></tr>
+    <tr><td>ExpressRoute</td><td>社内ネットワークとAzureを専用線でつなぐ</td></tr>
+    <tr><td>パブリックロードバランサー</td><td>インターネットからの通信を複数のサーバーに振り分ける</td></tr>
+  </table>
+
+  <h2>VNetピアリング</h2>
+  <div class="diagram">
+    <div class="pair">
+      <div class="node"><strong>VNet A</strong><small>VM など</small></div>
+      <div class="node"><strong>VNet B</strong><small>VM など</small></div>
+    </div>
+    <div class="link">↔ Azureの内部回線でつなぐ（インターネットは経由しない）</div>
+  </div>
+  <p>2つの仮想ネットワーク（VNet）をつなぎ、同じネットワークのように通信できるようにする。プライベートIPアドレスのまま通信できる。</p>
+
+  <h2>ExpressRoute</h2>
+  <div class="diagram">
+    <div class="pair">
+      <div class="node outside"><strong>社内ネットワーク</strong><small>オンプレミス</small></div>
+      <div class="node hub"><strong>Azure</strong><small>VNet など</small></div>
+    </div>
+    <div class="link">↔ 通信事業者の専用線（インターネットは経由しない）</div>
+  </div>
+  <p>オンプレミスとAzureを専用線でつなぐ。通信が安定し、遅延も小さい。インターネット越しに暗号化してつなぐVPNとは対照的。</p>
+
+  <h2>パブリックロードバランサー</h2>
+  <div class="diagram">
+    <div class="tree">
+      <div class="node outside"><strong>インターネットからの通信</strong></div>
+      <div class="arrow">▼</div>
+      <div class="node hub"><strong>ロードバランサー</strong><small>通信を振り分ける</small></div>
+      <div class="arrow">▼ ▼ ▼</div>
+      <div class="pair">
+        <div class="node"><strong>VM 1</strong></div>
+        <div class="node"><strong>VM 2</strong></div>
+        <div class="node"><strong>VM 3</strong></div>
+      </div>
+    </div>
+  </div>
+  <p>届いた通信を複数のサーバーに振り分け、1台に負荷が集中しないようにする。止まったサーバーを避けて通信を流せる。「パブリック」は、インターネット側から届く通信を受けるタイプという意味。社内向けには、プライベートな内部ロードバランサーもある。</p>
+
+  <div class="warn">
+    引っかけ注意：どれも「つなぐ」「通信を扱う」仕組みだが、つなぐ相手が違う。
+    VNetとVNet、社内とAzure、インターネットとサーバー群。
+  </div>
+
+  <h2>覚え方</h2>
+  <p>「VNet同士」ならピアリング、「社内とAzureの専用線」ならExpressRoute、「通信の振り分け」ならロードバランサー。</p>
+</main>
+</body>
+</html>
