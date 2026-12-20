@@ -9,30 +9,38 @@
 <body>
 <main>
   <h1>AZ-900 ノート</h1>
-  <p class="lead">図解で復習するAzure Fundamentals。AWSとの対応つき。</p>
+  <p class="lead">図解で復習するAzure Fundamentals。AWSとの対応つき。見出しをタップすると開きます。</p>
 
-  <h2>1. クラウドの概念</h2>
-  <ul class="list">
-    <li class="empty">まだ図解がありません</li>
-  </ul>
+  <details class="fold">
+    <summary>1. クラウドの概念</summary>
+    <ul class="list">
+      <li class="empty">まだ図解がありません</li>
+    </ul>
+  </details>
 
-  <h2>2. アーキテクチャとサービス</h2>
-  <ul class="list">
-    <li class="empty">まだ図解がありません</li>
-  </ul>
+  <details class="fold">
+    <summary>2. アーキテクチャとサービス</summary>
+    <ul class="list">
+      <li><a href="topics/2-architecture/azure-files-smb-sas.html">Azure Files・SMB・SAS<small>ファイル共有の方式／SASで期限と権限を絞る／Blob Storageとの違い</small></a></li>
+    </ul>
+  </details>
 
-  <h2>3. 管理とガバナンス</h2>
-  <ul class="list">
-    <li><a href="topics/3-governance/management-hierarchy.html">Azureの管理階層<small>テナント／管理グループ／サブスクリプション／リソースグループ</small></a></li>
-  </ul>
+  <details class="fold">
+    <summary>3. 管理とガバナンス</summary>
+    <ul class="list">
+      <li><a href="topics/3-governance/management-hierarchy.html">Azureの管理階層<small>テナント／管理グループ／サブスクリプション／リソースグループ</small></a></li>
+    </ul>
+  </details>
 
-  <h2>間違えた問題から</h2>
-  <ul class="list">
-    <li><a href="mistakes/compute-responsibility.html">コンピューティングの管理責任<small>VM／Scale Sets／専用ホスト／Functions の違い</small></a></li>
-    <li><a href="mistakes/azure-arc.html">Azure Arc<small>Azure外のリソースをAzureで管理する／Portal・CLI・ARMとの違い</small></a></li>
-    <li><a href="mistakes/resource-tags.html">リソースタグとコスト分析<small>部署別コストはタグ／ロック・Policy・管理グループとの違い</small></a></li>
-    <li><a href="mistakes/azure-databases.html">Azureのデータベースサービス<small>PostgreSQL／SQL Database／Cosmos DB／Table Storage の選び分け</small></a></li>
-  </ul>
+  <details class="fold">
+    <summary>間違えた問題から</summary>
+    <ul class="list">
+      <li><a href="mistakes/compute-responsibility.html">コンピューティングの管理責任<small>VM／Scale Sets／専用ホスト／Functions の違い</small></a></li>
+      <li><a href="mistakes/azure-arc.html">Azure Arc<small>Azure外のリソースをAzureで管理する／Portal・CLI・ARMとの違い</small></a></li>
+      <li><a href="mistakes/resource-tags.html">リソースタグとコスト分析<small>部署別コストはタグ／ロック・Policy・管理グループとの違い</small></a></li>
+      <li><a href="mistakes/azure-databases.html">Azureのデータベースサービス<small>PostgreSQL／SQL Database／Cosmos DB／Table Storage の選び分け</small></a></li>
+    </ul>
+  </details>
 </main>
 </body>
 </html>

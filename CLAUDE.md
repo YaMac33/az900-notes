@@ -4,7 +4,7 @@ AZ-900の復習用に、図解をHTMLで作り、GitHub Pagesでスマホから�
 公開ページ: https://yamac33.github.io/az900-notes/
 
 ## 構成
-- `index.html` : 目次。図解を追加したら必ず一覧に追記する
+- `index.html` : 目次。図解を追加したら必ず一覧に追記する。見出しは `<details class="fold">` で折りたためる形にし、初期状態は閉じる（`open` 属性は付けない）。追記は該当する見出しの `<ul class="list">` の中に `<li>` を足す
 - `assets/style.css` : 共通スタイル（スマホ縦画面が基準）
 - `topics/1-concepts/` : クラウドの概念
 - `topics/2-architecture/` : アーキテクチャとサービス
