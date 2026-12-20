@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Azureのデータベースサービス | AZ-900 ノート</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .pick td:first-child { font-weight: bold; }
+  .pick td:nth-child(2) { color: var(--azure); font-weight: bold; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html">← 目次へ</a>
+  <h1>Azureのデータベースサービス</h1>
+  <p class="lead">間違えた問題から ／ 分野：アーキテクチャとサービス</p>
+
+  <div class="aws-note">AWSでの対応：SQL Database＝RDS for SQL Server、Database for PostgreSQL＝RDS for PostgreSQL、Cosmos DB＝DynamoDBに近い。いずれも完全に同じではない。</div>
+
+  <h2>問われたこと</h2>
+  <p>Azureのフルマネージド型のPostgreSQLサービスはどれか、という問題でした。正解は Azure Database for PostgreSQL です。</p>
+
+  <h2>使いたいものから選ぶ</h2>
+  <table class="pick">
+    <tr><th>使いたいもの</th><th>サービス</th></tr>
+    <tr><td>PostgreSQL</td><td>Azure Database for PostgreSQL</td></tr>
+    <tr><td>Microsoft SQL Server</td><td>Azure SQL Database</td></tr>
+    <tr><td>グローバル分散のNoSQL</td><td>Azure Cosmos DB</td></tr>
+    <tr><td>Key-Value型のNoSQL</td><td>Azure Table Storage</td></tr>
+  </table>
+
+  <h2>それぞれの特徴</h2>
+  <table>
+    <tr><th>サービス</th><th>種類</th><th>ひとこと</th></tr>
+    <tr><td>Database for PostgreSQL</td><td>リレーショナル</td><td>PostgreSQL互換のフルマネージド型。バックアップ、パッチ適用、高可用性が自動化されている</td></tr>
+    <tr><td>SQL Database</td><td>リレーショナル</td><td>SQL Server互換のフルマネージド型</td></tr>
+    <tr><td>Cosmos DB</td><td>NoSQL</td><td>グローバル分散型</td></tr>
+    <tr><td>Table Storage</td><td>NoSQL</td><td>Key-Value型のストレージサービス</td></tr>
+  </table>
+
+  <div class="warn">
+    引っかけ注意：「SQL」という名前が付いていても、Azure SQL Database はPostgreSQLではなくSQL Server互換。
+    エンジンの名前（PostgreSQL、SQL Server）で選ぶ。
+  </div>
+
+  <h2>覚え方</h2>
+  <p>「PostgreSQLをそのまま使う」と出たら Azure Database for PostgreSQL。リレーショナルなので、NoSQLのCosmos DBとは別物。フレキシブルサーバーでは、コンピューティングとストレージを独立してスケールでき、PostgreSQLのバージョンも選べる。</p>
+</main>
+</body>
+</html>
