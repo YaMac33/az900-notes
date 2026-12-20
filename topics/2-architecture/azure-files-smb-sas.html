@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Azure Files・SMB・SAS | AZ-900 ノート</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  .node.hub { background: var(--azure); color: #fff; }
+  .node.hub small { color: #dbe8f7; }
+  .node.client { background: var(--card); border-color: var(--muted); }
+  .proto td:first-child { font-weight: bold; white-space: nowrap; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../../index.html">← 目次へ</a>
+  <h1>Azure Files・SMB・SAS</h1>
+  <p class="lead">分野：アーキテクチャとサービス（ストレージ）</p>
+
+  <div class="aws-note">AWSでの対応：Azure Files＝FSx for Windows File Server（SMB）／EFS（NFS）に近い、SAS＝S3の署名付きURLに近い。いずれも完全に同じではない。</div>
+
+  <h2>全体像</h2>
+  <div class="tree">
+    <div class="node client">
+      <strong>Windows／Linux</strong>
+      <small>ネットワークドライブのように使う</small>
+    </div>
+    <div class="arrow">▼ SMB でつなぐ（Linuxは NFS も可）</div>
+    <div class="node hub">
+      <strong>Azure Files</strong>
+      <small>クラウド上のファイルサーバー（フルマネージド）</small>
+    </div>
+  </div>
+
+  <h2>SMB とは</h2>
+  <p>ネットワーク越しにファイルを共有するための通信ルール（プロトコル）。Windowsの共有フォルダで使われている方式で、Linuxからも接続できる。</p>
+  <p>Azure FilesはSMBに対応しているので、オンプレミスのファイルサーバーと同じ感覚で、ドライブとしてつなげられる。</p>
+
+  <h2>SAS（共有アクセス署名）とは</h2>
+  <p>期間や権限を絞ってアクセスさせるための、期限付きの通行証。ストレージアカウントのキーを渡すと全権限を渡すことになるので、代わりにSASを渡す。</p>
+  <table>
+    <tr><th>SASで絞れるもの</th></tr>
+    <tr><td>どの共有・ファイルか</td></tr>
+    <tr><td>読み取りだけか、書き込みもできるか</td></tr>
+    <tr><td>いつまで使えるか</td></tr>
+  </table>
+
+  <h2>ファイル共有の方式の違い</h2>
+  <table class="proto">
+    <tr><th>方式</th><th>主な使い手</th><th>例</th></tr>
+    <tr><td>SMB</td><td>Windows（Linuxも可）</td><td>Windowsの共有フォルダ、Azure Files</td></tr>
+    <tr><td>NFS</td><td>Linux／Unix系</td><td>NFSファイルサーバー、Azure Files（NFS共有）</td></tr>
+    <tr><td>FTP／SFTP</td><td>専用ソフトで送受信</td><td>FTPサーバー</td></tr>
+    <tr><td>HTTP API</td><td>アプリがAPIで読み書き</td><td>Blob Storage、S3</td></tr>
+  </table>
+  <p>Windowsのネットワークドライブは基本的にSMBで動く。サーバーがSMBに対応していないと、ドライブとしてつなぐ使い方は、そのままではできない。</p>
+
+  <div class="warn">
+    引っかけ注意：SMBは「ファイルを共有する通信ルール」、SASは「そのアクセスを制御する通行証」。役割が別。
+  </div>
+
+  <h2>覚え方</h2>
+  <table>
+    <tr><th>出てきた言葉</th><th>サービス・機能</th></tr>
+    <tr><td>ファイル共有、SMB</td><td>Azure Files</td></tr>
+    <tr><td>画像・動画など大量の非構造化データ</td><td>Blob Storage</td></tr>
+    <tr><td>期限や権限を絞ったアクセス</td><td>SAS</td></tr>
+  </table>
+</main>
+</body>
+</html>
