@@ -44,8 +44,25 @@
     エンジンの名前（PostgreSQL、SQL Server）で選ぶ。
   </div>
 
+  <h2>SQL Database と PostgreSQL の違い</h2>
+  <p>どちらもフルマネージドのリレーショナルデータベース。違いは中身のエンジン。</p>
+  <table>
+    <tr><th></th><th>SQL Database</th><th>PostgreSQL</th></tr>
+    <tr><td>エンジン</td><td>SQL Server互換</td><td>PostgreSQL互換</td></tr>
+    <tr><td>共通</td><td colspan="2">自動バックアップ、パッチ適用、高可用性が標準で提供される</td></tr>
+    <tr><td>特徴</td><td>サーバーレス構成、エラスティックプール（複数DBでリソースを共有）</td><td>フレキシブルサーバーで、コンピューティングとストレージを独立してスケール。バージョンも選べる</td></tr>
+  </table>
+
+  <div class="warn">
+    間違えやすい点：「リレーショナル」だけでは、SQL DatabaseかPostgreSQLかは決まらない。
+    SQL Databaseの説明として「フルマネージドのリレーショナルデータベース」は正しい。
+  </div>
+
+  <h2>判別のコツ</h2>
+  <p>エンジン名（SQL Server か PostgreSQL か）が出たら、そこで決まる。出ないときは、他の選択肢が別カテゴリかどうかで絞る。キュー＝Queue Storage、グローバル分散のNoSQL＝Cosmos DB、ファイル共有＝Azure Files。</p>
+
   <h2>覚え方</h2>
-  <p>「PostgreSQLをそのまま使う」と出たら Azure Database for PostgreSQL。リレーショナルなので、NoSQLのCosmos DBとは別物。フレキシブルサーバーでは、コンピューティングとストレージを独立してスケールでき、PostgreSQLのバージョンも選べる。</p>
+  <p>「PostgreSQLをそのまま使う」と出たら Azure Database for PostgreSQL。リレーショナルなので、NoSQLのCosmos DBとは別物。</p>
 </main>
 </body>
 </html>
