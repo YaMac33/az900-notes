@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Azure Arc | AZ-900 ノート</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .node.outside { background: var(--card); border-color: var(--muted); }
+  .node.hub { background: var(--azure); color: #fff; }
+  .node.hub small { color: #dbe8f7; }
+  .tools td:first-child { white-space: nowrap; font-weight: bold; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html">← 目次へ</a>
+  <h1>Azure Arc</h1>
+  <p class="lead">間違えた問題から ／ 分野：管理とガバナンス</p>
+
+  <div class="aws-note">AWSでの対応：Systems Manager のハイブリッド管理が近い。ただし完全に同じではない。Portal＝マネジメントコンソール、CLI＝AWS CLI、ARMテンプレート＝CloudFormation</div>
+
+  <h2>問われたこと</h2>
+  <p>オンプレミスのサーバーとAzure VMを一元管理し、Azure Policyなどのガバナンス機能を適用できるサービスはどれか、という問題でした。正解は Azure Arc です。</p>
+
+  <h2>Arcが取り込むイメージ</h2>
+  <div class="tree">
+    <div class="node hub">
+      <strong>Azure の管理</strong>
+      <small>Azure Policy ／ Azure Monitor など</small>
+    </div>
+    <div class="arrow">▲ Azure Arc で管理対象に取り込む</div>
+    <div class="node outside">
+      <strong>オンプレミスのサーバー</strong>
+      <small>場所はそのまま。管理だけをAzureに寄せる</small>
+    </div>
+    <div class="arrow"></div>
+    <div class="node outside">
+      <strong>Azure 外の Kubernetes</strong>
+      <small>こちらも管理対象にできる</small>
+    </div>
+    <div class="arrow"></div>
+    <div class="node">
+      <strong>Azure VM</strong>
+      <small>もともとAzureの中にあるので、そのまま管理できる</small>
+    </div>
+  </div>
+
+  <h2>似ている選択肢との違い</h2>
+  <table class="tools">
+    <tr><th>名前</th><th>役割</th></tr>
+    <tr><td>Azure Arc</td><td>Azure外のリソースをAzureの管理対象に取り込む</td></tr>
+    <tr><td>Azure Portal</td><td>Azureを操作するWeb画面</td></tr>
+    <tr><td>Azure CLI</td><td>Azureを操作するコマンドライン ツール</td></tr>
+    <tr><td>ARM テンプレート</td><td>Azureリソースを宣言的に展開するIaC（コードでの構築）</td></tr>
+  </table>
+
+  <div class="warn">
+    引っかけ注意：Portal、CLI、ARMテンプレートは「Azureを操作・構築する手段」。
+    「何を管理対象にするか」を広げるサービスではない。
+  </div>
+
+  <h2>覚え方</h2>
+  <p>「Azure外のリソースをAzureで管理する」と出たら、Azure Arcを連想する。</p>
+</main>
+</body>
+</html>
