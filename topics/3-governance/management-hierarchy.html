@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Azureの管理階層 | AZ-900 ノート</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<main>
+  <a class="back" href="../../index.html">← 目次へ</a>
+  <h1>Azureの管理階層</h1>
+  <p class="lead">分野：管理とガバナンス</p>
+
+  <div class="aws-note">AWSでの対応：Organizations（OU・アカウント）に近い。ただし完全に同じではない。</div>
+
+  <h2>階層の全体像</h2>
+  <div class="tree">
+    <div class="node">
+      <strong>テナント（Microsoft Entra ID）</strong>
+      <small>組織のユーザーとIDを管理する土台</small>
+    </div>
+    <div class="arrow">▼ 1つのテナントの下に</div>
+    <div class="node">
+      <strong>管理グループ</strong>
+      <small>複数のサブスクリプションをまとめて管理する</small>
+      <span class="aws">AWS：OU（組織単位）に近い</span>
+    </div>
+    <div class="arrow">▼</div>
+    <div class="node">
+      <strong>サブスクリプション</strong>
+      <small>課金と利用上限の単位</small>
+      <span class="aws">AWS：アカウントに近い</span>
+    </div>
+    <div class="arrow">▼</div>
+    <div class="node">
+      <strong>リソースグループ</strong>
+      <small>関連するリソースを入れておく論理的な入れ物</small>
+    </div>
+    <div class="arrow">▼</div>
+    <div class="node">
+      <strong>リソース</strong>
+      <small>仮想マシン、ストレージなど実際のサービス</small>
+    </div>
+  </div>
+
+  <h2>覚えるポイント</h2>
+  <table>
+    <tr><th>階層</th><th>主な役割</th></tr>
+    <tr><td>管理グループ</td><td>ポリシーやアクセス権を、配下のサブスクリプションにまとめて適用する</td></tr>
+    <tr><td>サブスクリプション</td><td>課金の単位。ここで請求がまとまる</td></tr>
+    <tr><td>リソースグループ</td><td>ライフサイクルが同じリソースをまとめる。削除すると中身も消える</td></tr>
+  </table>
+
+  <div class="warn">
+    引っかけ注意：ポリシーやアクセス権は、上の階層で設定すると下の階層へ引き継がれる（継承）。
+  </div>
+</main>
+</body>
+</html>

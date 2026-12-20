@@ -1,0 +1,89 @@
+/* 共通スタイル：スマホ縦画面を基準にしたシンプルなデザイン */
+:root {
+  --bg: #f7f8fa;
+  --card: #ffffff;
+  --text: #1f2933;
+  --muted: #5f6b7a;
+  --line: #d5dbe3;
+  --azure: #0b6bcb;
+  --azure-soft: #e6f0fb;
+  --aws: #b45309;
+  --aws-soft: #fdf1e3;
+  --warn: #b42318;
+  --warn-soft: #fdecea;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 16px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+main { max-width: 640px; margin: 0 auto; }
+
+h1 { font-size: 1.35rem; margin: 0 0 4px; }
+h2 { font-size: 1.1rem; margin: 28px 0 8px; padding-left: 10px; border-left: 4px solid var(--azure); }
+p { margin: 8px 0; }
+
+.lead { color: var(--muted); margin-bottom: 16px; }
+.back { display: inline-block; margin-bottom: 12px; color: var(--azure); text-decoration: none; font-size: 0.9rem; }
+
+/* AWSとの対応を示す1行 */
+.aws-note {
+  background: var(--aws-soft);
+  border-left: 4px solid var(--aws);
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.92rem;
+  margin: 12px 0;
+}
+
+/* 目次のカード */
+.list { list-style: none; padding: 0; margin: 0; }
+.list li { margin: 0 0 8px; }
+.list a {
+  display: block;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: var(--text);
+  text-decoration: none;
+}
+.list a small { display: block; color: var(--muted); font-size: 0.85rem; }
+.empty { color: var(--muted); font-size: 0.9rem; padding: 4px 2px; }
+
+/* 階層を示す図（入れ子の箱） */
+.tree { display: flex; flex-direction: column; gap: 0; }
+.node {
+  background: var(--azure-soft);
+  border: 2px solid var(--azure);
+  border-radius: 10px;
+  padding: 10px 12px;
+  text-align: center;
+}
+.node strong { display: block; }
+.node small { color: var(--muted); }
+.node .aws { display: block; margin-top: 4px; color: var(--aws); font-size: 0.85rem; }
+.arrow { text-align: center; color: var(--muted); line-height: 1.4; padding: 4px 0; font-size: 0.85rem; }
+
+/* 比較表 */
+table { width: 100%; border-collapse: collapse; background: var(--card); font-size: 0.92rem; }
+th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: var(--azure-soft); }
+
+/* 注意・引っかけポイント */
+.warn {
+  background: var(--warn-soft);
+  border-left: 4px solid var(--warn);
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin: 12px 0;
+  font-size: 0.92rem;
+}
