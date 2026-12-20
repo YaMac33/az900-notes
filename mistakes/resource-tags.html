@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>リソースタグとコスト分析 | AZ-900 ノート</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .node.result { background: var(--azure); color: #fff; }
+  .node.result small { color: #dbe8f7; }
+  .tag { display: inline-block; background: var(--aws-soft); border: 1px solid var(--aws); border-radius: 12px; padding: 0 8px; font-size: 0.85rem; }
+  .req td:first-child { font-weight: bold; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html">← 目次へ</a>
+  <h1>リソースタグとコスト分析</h1>
+  <p class="lead">間違えた問題から ／ 分野：管理とガバナンス</p>
+
+  <div class="aws-note">AWSでの対応：リソースタグ＝コスト配分タグ、Cost Management＝Cost Explorer、管理グループ＝OU、Azure Policy＝Config ルールに近い</div>
+
+  <h2>問われたこと</h2>
+  <p>部署別にコストを分析したいとき、最適なAzureの機能はどれか、という問題でした。正解はリソースタグです。</p>
+
+  <h2>タグでコストを集計する流れ</h2>
+  <table>
+    <tr><th>リソース</th><th>付けるタグ（名前＝値）</th></tr>
+    <tr><td>仮想マシン</td><td><span class="tag">部署＝営業</span></td></tr>
+    <tr><td>ストレージ</td><td><span class="tag">部署＝総務</span></td></tr>
+    <tr><td>データベース</td><td><span class="tag">部署＝営業</span></td></tr>
+  </table>
+  <div class="tree">
+    <div class="arrow">▼ Cost Management でタグを使って絞り込み・集計</div>
+    <div class="node result">
+      <strong>部署別のコスト</strong>
+      <small>月末に「誰の費用か」を探す手間が減る</small>
+    </div>
+  </div>
+
+  <h2>要件と機能の対応</h2>
+  <table class="req">
+    <tr><th>やりたいこと</th><th>機能</th></tr>
+    <tr><td>コストの追跡・分類</td><td>リソースタグ</td></tr>
+    <tr><td>誤削除・変更の防止</td><td>リソースロック</td></tr>
+    <tr><td>構成ルールへの準拠を強制</td><td>Azure Policy</td></tr>
+    <tr><td>サブスクリプションを階層でまとめる</td><td>管理グループ</td></tr>
+  </table>
+
+  <div class="warn">
+    引っかけ注意：管理グループはサブスクリプションをまとめる仕組みで、
+    リソース単位の明細でコストを分類するにはタグが適している。
+  </div>
+
+  <h2>覚え方</h2>
+  <p>タグは「名前と値のペア」で付けるメタデータ。部署・プロジェクト・環境などで分類できる。コストの分類・追跡と言われたらタグ、誤削除の防止と言われたらロックと分ける。</p>
+</main>
+</body>
+</html>
